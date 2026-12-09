@@ -236,6 +236,11 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid #29484a;cursor:pointer;padding:0}
 .ckline{display:flex;align-items:center;gap:8px;font-size:13px;margin:0;flex:0 0 auto}
 .ckline input{width:auto;flex:0 0 auto;margin:0}
+.photo-pick{display:flex;gap:12px;align-items:center;margin-top:6px}
+.photo-prev{width:64px;height:64px;border-radius:16px;overflow:hidden;background:#0e1726;border:1px solid #29484a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#79c4bd;flex:0 0 auto}
+.photo-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px}
+.photo-actions button{font-size:12px;padding:8px 12px}
 .install-btn{font-size:11px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid #2f5c5e;background:rgba(121,196,189,.14);color:#9fded8;letter-spacing:.2px;white-space:nowrap}
 .install-btn:active{transform:translateY(1px)}
 @media(max-width:360px){.install-btn{font-size:10px;padding:6px 8px}}
@@ -314,7 +319,16 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
         <div style="flex:1 1 46%"><label data-i18n="validity">Valide jusqu'au</label><input id="fExp" type="date"></div>
       </div>
       <label data-i18n="photo">Photo (facultatif)</label>
-      <input id="fPhoto" type="file" accept="image/*" capture="user">
+      <div class="photo-pick">
+        <div id="fPhotoPrev" class="photo-prev"><span>NP</span></div>
+        <div class="photo-actions">
+          <button type="button" id="btnPhotoCam" class="ghost" data-i18n="takePhoto">Prendre une photo</button>
+          <button type="button" id="btnPhotoPick" class="ghost" data-i18n="pickPhoto">Galerie</button>
+          <button type="button" id="btnPhotoClear" class="ghost hidden" data-i18n="removePhoto">Retirer</button>
+        </div>
+      </div>
+      <input id="fPhoto" type="file" accept="image/*" class="hidden">
+      <input id="fPhotoCam" type="file" accept="image/*" capture="environment" class="hidden">
       <div class="row" style="margin-top:12px">
         <button id="btnSaveStaff" class="primary" data-i18n="save">Enregistrer</button>
         <button id="btnCancelEdit" class="ghost hidden" data-i18n="cancel">Annuler</button>
@@ -452,7 +466,7 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
   <button data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button>
 </nav>
 
-<footer>Edit by Idrissdev@2027 · v2.9 · 10/12/2026</footer>
+<footer>Edit by Idrissdev@2027 · v3.0 · 10/12/2026</footer>
 
 <div id="qrModal" class="modal hidden">
   <div class="box">
@@ -13300,12 +13314,19 @@ function renderStaff(){
       '</div>';
   }).join('');
 }
+let formPhoto = null;
+function setFormPhoto(url){
+  formPhoto = (url === undefined) ? null : url;
+  const box = $('#fPhotoPrev');
+  if (box) box.innerHTML = formPhoto ? '<img src="' + formPhoto + '" alt="">' : '<span>NP</span>';
+  const clr = $('#btnPhotoClear');
+  if (clr) clr.classList.toggle('hidden', !formPhoto);
+}
 async function saveStaff(){
   const name = $('#fName').value.trim();
   if (!name) { $('#fName').focus(); return; }
-  const photoInput = $('#fPhoto');
-  let photo = state.editing ? (state.staff.find(s => s.id === state.editing) || {}).photo : null;
-  if (photoInput.files && photoInput.files[0]) photo = await fileToDataURL(photoInput.files[0], 320);
+  let photo = (formPhoto !== null) ? (formPhoto || null)
+    : (state.editing ? (state.staff.find(s => s.id === state.editing) || {}).photo : null);
   const rec = {
     id: state.editing || hex16(),
     token: state.editing ? (state.staff.find(s => s.id === state.editing) || {}).token : token20(),
@@ -13317,7 +13338,7 @@ async function saveStaff(){
   await put('staff', rec);
   state.editing = null;
   ['#fName','#fRole','#fDept','#fMat','#fExp'].forEach(sel => $(sel).value = '');
-  $('#fPhoto').value = ''; $('#btnCancelEdit').classList.add('hidden');
+  $('#fPhoto').value = ''; $('#fPhotoCam').value = ''; setFormPhoto(null); $('#btnCancelEdit').classList.add('hidden');
   await loadAll(); renderStaff(); updateKpis(); renderBadges();
   await audit('staff_add', name);
   toast(t('saved'));
@@ -13327,7 +13348,7 @@ function editStaff(id){
   state.editing = id;
   $('#fName').value = s.name || ''; $('#fRole').value = s.role || '';
   $('#fDept').value = s.dept || ''; $('#fMat').value = s.matricule || '';
-  $('#fExp').value = s.exp || ''; $('#btnCancelEdit').classList.remove('hidden');
+  $('#fExp').value = s.exp || ''; setFormPhoto(s.photo || null); $('#btnCancelEdit').classList.remove('hidden');
   $('#fName').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 let pendingDel = null;
@@ -13548,11 +13569,11 @@ function updateKpis(){
 
 /* ---------- Textes du badge imprimé ---------- */
 Object.assign(I18N.fr, {badgeDesign:'Badge imprimé', companyName:'Nom de la société', logoCompany:'Logo de la société', chooseLogo:'Choisir…', removeLogo:'Retirer', logoHint:'PNG ou JPG. Un logo sur fond transparent rend mieux.',
-  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu', printModel:'Modèle :', editModel:'Modifier', previewEmpty:'Sélectionnez un badge pour voir l\'aperçu.', printPreviewTitle:'Aperçu de l\'impression', printNow:'Imprimer', close:'Fermer', sheetCount:'badge(s) sélectionné(s)', printBlocked:'Impression indisponible sur ce navigateur.', bootErrorTitle:'L\'application n\'a pas pu démarrer.', reload:'Recharger', savePdf:'Enregistrer en PDF', pdfFallbackNote:'Si aucun fichier n\'apparaît, ouvrez la même adresse dans Chrome : cet aperçu Android ne gère pas les téléchargements.', installApp:'Installer', installDone:'Application installée.', printSheetNote:'Feuille A4, badges de 54 × 86 mm, trois par rangée. Pour que le papier soit identique au PDF, choisissez le format A4 et une échelle de 100 %.', printFallbackNote:'La boîte d\'impression ne s\'ouvre pas ici : cet écran est un aperçu intégré à une application Android, qui ne sait pas imprimer. Ouvrez la même adresse dans Chrome pour imprimer ou enregistrer le PDF.'});
+  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu', printModel:'Modèle :', editModel:'Modifier', previewEmpty:'Sélectionnez un badge pour voir l\'aperçu.', printPreviewTitle:'Aperçu de l\'impression', printNow:'Imprimer', close:'Fermer', sheetCount:'badge(s) sélectionné(s)', printBlocked:'Impression indisponible sur ce navigateur.', bootErrorTitle:'L\'application n\'a pas pu démarrer.', reload:'Recharger', savePdf:'Enregistrer en PDF', pdfFallbackNote:'Si aucun fichier n\'apparaît, ouvrez la même adresse dans Chrome : cet aperçu Android ne gère pas les téléchargements.', takePhoto:'Prendre une photo', pickPhoto:'Galerie', removePhoto:'Retirer', installApp:'Installer', installDone:'Application installée.', printSheetNote:'Feuille A4, badges de 54 × 86 mm, trois par rangée. Pour que le papier soit identique au PDF, choisissez le format A4 et une échelle de 100 %.', printFallbackNote:'La boîte d\'impression ne s\'ouvre pas ici : cet écran est un aperçu intégré à une application Android, qui ne sait pas imprimer. Ouvrez la même adresse dans Chrome pour imprimer ou enregistrer le PDF.'});
 Object.assign(I18N.en, {badgeDesign:'Printed badge', companyName:'Company name', logoCompany:'Company logo', chooseLogo:'Choose…', removeLogo:'Remove', logoHint:'PNG or JPG. A transparent background looks best.',
-  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview', printModel:'Model:', editModel:'Edit', previewEmpty:'Select a badge to see the preview.', printPreviewTitle:'Print preview', printNow:'Print', close:'Close', sheetCount:'badge(s) selected', printBlocked:'Printing is not available in this browser.', bootErrorTitle:'The app could not start.', reload:'Reload', savePdf:'Save as PDF', pdfFallbackNote:'If no file appears, open the same address in Chrome: this Android preview cannot download files.', installApp:'Install', installDone:'App installed.', printSheetNote:'A4 sheet, 54 × 86 mm badges, three per row. To make the paper identical to the PDF, choose A4 and 100% scale.', printFallbackNote:'The print dialog does not open here: this screen is a preview embedded in an Android app, which cannot print. Open the same address in Chrome to print or save the PDF.'});
+  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview', printModel:'Model:', editModel:'Edit', previewEmpty:'Select a badge to see the preview.', printPreviewTitle:'Print preview', printNow:'Print', close:'Close', sheetCount:'badge(s) selected', printBlocked:'Printing is not available in this browser.', bootErrorTitle:'The app could not start.', reload:'Reload', savePdf:'Save as PDF', pdfFallbackNote:'If no file appears, open the same address in Chrome: this Android preview cannot download files.', takePhoto:'Take a photo', pickPhoto:'Gallery', removePhoto:'Remove', installApp:'Install', installDone:'App installed.', printSheetNote:'A4 sheet, 54 × 86 mm badges, three per row. To make the paper identical to the PDF, choose A4 and 100% scale.', printFallbackNote:'The print dialog does not open here: this screen is a preview embedded in an Android app, which cannot print. Open the same address in Chrome to print or save the PDF.'});
 Object.assign(I18N.ru, {badgeDesign:'Печатный бейдж', companyName:'Название компании', logoCompany:'Логотип компании', chooseLogo:'Выбрать…', removeLogo:'Удалить', logoHint:'PNG или JPG. Лучше на прозрачном фоне.',
-  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр', printModel:'Шаблон:', editModel:'Изменить', previewEmpty:'Выберите пропуск для просмотра.', printPreviewTitle:'Предпросмотр печати', printNow:'Печать', close:'Закрыть', sheetCount:'выбрано', printBlocked:'Печать недоступна в этом браузере.', bootErrorTitle:'Приложение не запустилось.', reload:'Перезагрузить', savePdf:'Сохранить PDF', pdfFallbackNote:'Если файл не появился, откройте тот же адрес в Chrome: этот просмотр Android не загружает файлы.', installApp:'Установить', installDone:'Приложение установлено.', printSheetNote:'Лист A4, пропуска 54 × 86 мм, по три в ряд. Чтобы бумага совпадала с PDF, выберите A4 и масштаб 100 %.', printFallbackNote:'Окно печати не открывается: это встроенный просмотр в Android-приложении, который не умеет печатать. Откройте тот же адрес в Chrome, чтобы напечатать или сохранить PDF.'});
+  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр', printModel:'Шаблон:', editModel:'Изменить', previewEmpty:'Выберите пропуск для просмотра.', printPreviewTitle:'Предпросмотр печати', printNow:'Печать', close:'Закрыть', sheetCount:'выбрано', printBlocked:'Печать недоступна в этом браузере.', bootErrorTitle:'Приложение не запустилось.', reload:'Перезагрузить', savePdf:'Сохранить PDF', pdfFallbackNote:'Если файл не появился, откройте тот же адрес в Chrome: этот просмотр Android не загружает файлы.', takePhoto:'Сделать фото', pickPhoto:'Галерея', removePhoto:'Удалить', installApp:'Установить', installDone:'Приложение установлено.', printSheetNote:'Лист A4, пропуска 54 × 86 мм, по три в ряд. Чтобы бумага совпадала с PDF, выберите A4 и масштаб 100 %.', printFallbackNote:'Окно печати не открывается: это встроенный просмотр в Android-приложении, который не умеет печатать. Откройте тот же адрес в Chrome, чтобы напечатать или сохранить PDF.'});
 
 /* ---------- Badges ---------- */
 function renderBadges(){
@@ -14117,8 +14138,21 @@ function bind(){
   $('#manualCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnManual').click(); });
 
   $('#btnSaveStaff').addEventListener('click', saveStaff);
+  const usePhotoFile = async function(input){
+    const f = input.files && input.files[0];
+    if (!f) return;
+    const url = await fileToDataURL(f, 320);
+    if (url) setFormPhoto(url);
+    input.value = '';
+  };
+  $('#fPhoto').addEventListener('change', function(){ usePhotoFile(this); });
+  $('#fPhotoCam').addEventListener('change', function(){ usePhotoFile(this); });
+  $('#btnPhotoPick').addEventListener('click', function(){ $('#fPhoto').click(); });
+  $('#btnPhotoCam').addEventListener('click', function(){ $('#fPhotoCam').click(); });
+  $('#btnPhotoClear').addEventListener('click', function(){ setFormPhoto(''); });
   $('#btnCancelEdit').addEventListener('click', () => {
-    state.editing = null; ['#fName','#fRole','#fDept','#fMat','#fExp','#fPhoto'].forEach(s => $(s).value = '');
+    state.editing = null; ['#fName','#fRole','#fDept','#fMat','#fExp','#fPhoto','#fPhotoCam'].forEach(s => $(s).value = '');
+    setFormPhoto(null);
     $('#btnCancelEdit').classList.add('hidden');
   });
   $('#staffList').addEventListener('click', e => {
