@@ -452,7 +452,7 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
   <button data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button>
 </nav>
 
-<footer>Edit by Idrissdev@2027 · v2.8 · 10/12/2026</footer>
+<footer>Edit by Idrissdev@2027 · v2.9 · 10/12/2026</footer>
 
 <div id="qrModal" class="modal hidden">
   <div class="box">
@@ -516,9 +516,11 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
     <p id="printCount" style="color:var(--muted);font-size:12px;margin:0 0 10px"></p>
     <div id="printSheet" class="print-sheet"></div>
     <p class="print-note" data-i18n="printSheetNote">Feuille A4, badges de 54 × 86 mm, trois par rangée. Pour que le papier soit identique au PDF, choisissez le format A4 et une échelle de 100 %.</p>
+    <p id="pdfFallback" class="print-note hidden" data-i18n="pdfFallbackNote">Si aucun fichier n'apparaît, ouvrez la même adresse dans Chrome : cet aperçu Android ne gère pas les téléchargements.</p>
     <p id="printFallback" class="print-note hidden" data-i18n="printFallbackNote">La boîte d'impression ne s'ouvre pas ici : cet écran est un aperçu intégré à une application Android, qui ne sait pas imprimer. Ouvrez la même adresse dans Chrome pour imprimer ou enregistrer le PDF.</p>
     <div class="row" style="margin-top:14px">
-      <button id="btnDoPrint" class="primary" data-i18n="printNow">Imprimer</button>
+      <button id="btnSavePdf" class="primary" data-i18n="savePdf">Enregistrer en PDF</button>
+      <button id="btnDoPrint" class="ghost" data-i18n="printNow">Imprimer</button>
       <button id="btnClosePrint" class="ghost" data-i18n="close">Fermer</button>
     </div>
   </div>
@@ -13546,11 +13548,11 @@ function updateKpis(){
 
 /* ---------- Textes du badge imprimé ---------- */
 Object.assign(I18N.fr, {badgeDesign:'Badge imprimé', companyName:'Nom de la société', logoCompany:'Logo de la société', chooseLogo:'Choisir…', removeLogo:'Retirer', logoHint:'PNG ou JPG. Un logo sur fond transparent rend mieux.',
-  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu', printModel:'Modèle :', editModel:'Modifier', previewEmpty:'Sélectionnez un badge pour voir l\'aperçu.', printPreviewTitle:'Aperçu de l\'impression', printNow:'Imprimer', close:'Fermer', sheetCount:'badge(s) sélectionné(s)', printBlocked:'Impression indisponible sur ce navigateur.', bootErrorTitle:'L\'application n\'a pas pu démarrer.', reload:'Recharger', installApp:'Installer', installDone:'Application installée.', printSheetNote:'Feuille A4, badges de 54 × 86 mm, trois par rangée. Pour que le papier soit identique au PDF, choisissez le format A4 et une échelle de 100 %.', printFallbackNote:'La boîte d\'impression ne s\'ouvre pas ici : cet écran est un aperçu intégré à une application Android, qui ne sait pas imprimer. Ouvrez la même adresse dans Chrome pour imprimer ou enregistrer le PDF.'});
+  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu', printModel:'Modèle :', editModel:'Modifier', previewEmpty:'Sélectionnez un badge pour voir l\'aperçu.', printPreviewTitle:'Aperçu de l\'impression', printNow:'Imprimer', close:'Fermer', sheetCount:'badge(s) sélectionné(s)', printBlocked:'Impression indisponible sur ce navigateur.', bootErrorTitle:'L\'application n\'a pas pu démarrer.', reload:'Recharger', savePdf:'Enregistrer en PDF', pdfFallbackNote:'Si aucun fichier n\'apparaît, ouvrez la même adresse dans Chrome : cet aperçu Android ne gère pas les téléchargements.', installApp:'Installer', installDone:'Application installée.', printSheetNote:'Feuille A4, badges de 54 × 86 mm, trois par rangée. Pour que le papier soit identique au PDF, choisissez le format A4 et une échelle de 100 %.', printFallbackNote:'La boîte d\'impression ne s\'ouvre pas ici : cet écran est un aperçu intégré à une application Android, qui ne sait pas imprimer. Ouvrez la même adresse dans Chrome pour imprimer ou enregistrer le PDF.'});
 Object.assign(I18N.en, {badgeDesign:'Printed badge', companyName:'Company name', logoCompany:'Company logo', chooseLogo:'Choose…', removeLogo:'Remove', logoHint:'PNG or JPG. A transparent background looks best.',
-  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview', printModel:'Model:', editModel:'Edit', previewEmpty:'Select a badge to see the preview.', printPreviewTitle:'Print preview', printNow:'Print', close:'Close', sheetCount:'badge(s) selected', printBlocked:'Printing is not available in this browser.', bootErrorTitle:'The app could not start.', reload:'Reload', installApp:'Install', installDone:'App installed.', printSheetNote:'A4 sheet, 54 × 86 mm badges, three per row. To make the paper identical to the PDF, choose A4 and 100% scale.', printFallbackNote:'The print dialog does not open here: this screen is a preview embedded in an Android app, which cannot print. Open the same address in Chrome to print or save the PDF.'});
+  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview', printModel:'Model:', editModel:'Edit', previewEmpty:'Select a badge to see the preview.', printPreviewTitle:'Print preview', printNow:'Print', close:'Close', sheetCount:'badge(s) selected', printBlocked:'Printing is not available in this browser.', bootErrorTitle:'The app could not start.', reload:'Reload', savePdf:'Save as PDF', pdfFallbackNote:'If no file appears, open the same address in Chrome: this Android preview cannot download files.', installApp:'Install', installDone:'App installed.', printSheetNote:'A4 sheet, 54 × 86 mm badges, three per row. To make the paper identical to the PDF, choose A4 and 100% scale.', printFallbackNote:'The print dialog does not open here: this screen is a preview embedded in an Android app, which cannot print. Open the same address in Chrome to print or save the PDF.'});
 Object.assign(I18N.ru, {badgeDesign:'Печатный бейдж', companyName:'Название компании', logoCompany:'Логотип компании', chooseLogo:'Выбрать…', removeLogo:'Удалить', logoHint:'PNG или JPG. Лучше на прозрачном фоне.',
-  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр', printModel:'Шаблон:', editModel:'Изменить', previewEmpty:'Выберите пропуск для просмотра.', printPreviewTitle:'Предпросмотр печати', printNow:'Печать', close:'Закрыть', sheetCount:'выбрано', printBlocked:'Печать недоступна в этом браузере.', bootErrorTitle:'Приложение не запустилось.', reload:'Перезагрузить', installApp:'Установить', installDone:'Приложение установлено.', printSheetNote:'Лист A4, пропуска 54 × 86 мм, по три в ряд. Чтобы бумага совпадала с PDF, выберите A4 и масштаб 100 %.', printFallbackNote:'Окно печати не открывается: это встроенный просмотр в Android-приложении, который не умеет печатать. Откройте тот же адрес в Chrome, чтобы напечатать или сохранить PDF.'});
+  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр', printModel:'Шаблон:', editModel:'Изменить', previewEmpty:'Выберите пропуск для просмотра.', printPreviewTitle:'Предпросмотр печати', printNow:'Печать', close:'Закрыть', sheetCount:'выбрано', printBlocked:'Печать недоступна в этом браузере.', bootErrorTitle:'Приложение не запустилось.', reload:'Перезагрузить', savePdf:'Сохранить PDF', pdfFallbackNote:'Если файл не появился, откройте тот же адрес в Chrome: этот просмотр Android не загружает файлы.', installApp:'Установить', installDone:'Приложение установлено.', printSheetNote:'Лист A4, пропуска 54 × 86 мм, по три в ряд. Чтобы бумага совпадала с PDF, выберите A4 и масштаб 100 %.', printFallbackNote:'Окно печати не открывается: это встроенный просмотр в Android-приложении, который не умеет печатать. Откройте тот же адрес в Chrome, чтобы напечатать или сохранить PDF.'});
 
 /* ---------- Badges ---------- */
 function renderBadges(){
@@ -13610,6 +13612,291 @@ function badgeMarkup(s, c, qrData){
       '<div>' + esc(s.matricule || (s.exp ? t('validUntil') + ' ' + s.exp : '')) + '</div></div>' +
     '<div class="np-foot">' + esc(foot) + '</div></div>';
 }
+
+function buildBadgesPdf(opts) {
+  var MM = 2.8346456693;
+  var PW = 595.28, PH = 841.89, MARGIN = 10 * MM;
+  var BW = 54 * MM, BH = 86 * MM, GAPX = 6 * MM, GAPY = 5 * MM;
+  var PER_ROW = 3, PER_PAGE = 9;
+  var BAND_H = 25 * MM, MEDIA_H = 25 * MM, FOOT_H = 9.6 * MM;
+
+  var cfg = opts.cfg || {};
+  var cards = opts.cards || [];
+  var ACCENT = hexToRgb(cfg.accent || '#79c4bd');
+  var NAME_RGB = [0.11, 0.37, 0.36];
+  var META_RGB = [0.42, 0.49, 0.48];
+  var SEP_RGB = [0.87, 0.91, 0.90];
+  var LOGO_BG = [0.05, 0.05, 0.05];
+
+  function f(n) { var v = Math.round(n * 100) / 100; return String(v); }
+  function hexToRgb(h) {
+    var s = String(h || '').replace('#', '');
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    var n = parseInt(s, 16);
+    if (!isFinite(n)) return [0.47, 0.77, 0.74];
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+  function rgb(c) { return f(c[0]) + ' ' + f(c[1]) + ' ' + f(c[2]); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/[^\x20-\x7E\xA0-\xFF]/g, '?')
+      .replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  }
+  function approx(s, size, factor) { return String(s).length * size * (factor || 0.52); }
+  function trunc(s, maxW, size, factor) {
+    s = String(s == null ? '' : s);
+    if (approx(s, size, factor) <= maxW) return s;
+    var out = s;
+    while (out.length > 1 && approx(out + '...', size, factor) > maxW) out = out.slice(0, -1);
+    return out + '...';
+  }
+  function text(ops, font, size, color, str, cx, baseline, center) {
+    if (!str) return;
+    var t = esc(str);
+    var x = cx;
+    if (center) x = cx - approx(t, size, 0.5) / 2;
+    ops.push('BT /' + font + ' ' + f(size) + ' Tf ' + rgb(color) + ' rg ' + f(x) + ' ' + f(baseline) + ' Td (' + t + ') Tj ET');
+  }
+  function rect(ops, x, y, w, h, color) {
+    ops.push(rgb(color) + ' rg ' + f(x) + ' ' + f(y) + ' ' + f(w) + ' ' + f(h) + ' re f');
+  }
+  function roundPath(x, y, w, h, rTL, rTR, rBR, rBL) {
+    var k = 0.5523;
+    var p = [];
+    p.push(f(x + rBL) + ' ' + f(y) + ' m');
+    p.push(f(x + w - rBR) + ' ' + f(y) + ' l');
+    if (rBR) p.push(f(x + w - rBR + k * rBR) + ' ' + f(y) + ' ' + f(x + w) + ' ' + f(y + rBR - k * rBR) + ' ' + f(x + w) + ' ' + f(y + rBR) + ' c');
+    p.push(f(x + w) + ' ' + f(y + h - rTR) + ' l');
+    if (rTR) p.push(f(x + w) + ' ' + f(y + h - rTR + k * rTR) + ' ' + f(x + w - rTR + k * rTR) + ' ' + f(y + h) + ' ' + f(x + w - rTR) + ' ' + f(y + h) + ' c');
+    p.push(f(x + rTL) + ' ' + f(y + h) + ' l');
+    if (rTL) p.push(f(x + rTL - k * rTL) + ' ' + f(y + h) + ' ' + f(x) + ' ' + f(y + h - rTL + k * rTL) + ' ' + f(x) + ' ' + f(y + h - rTL) + ' c');
+    p.push(f(x) + ' ' + f(y + rBL) + ' l');
+    if (rBL) p.push(f(x) + ' ' + f(y + rBL - k * rBL) + ' ' + f(x + rBL - k * rBL) + ' ' + f(y) + ' ' + f(x + rBL) + ' ' + f(y) + ' c');
+    p.push('h');
+    return p.join(' ');
+  }
+
+  var objects = [];
+  function addObj(body) { objects.push(body); return objects.length; }
+  var images = {};
+  function addImage(key, b64, w, h) {
+    if (images[key]) return images[key];
+    var bin = atob(b64);
+    var num = addObj('<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h +
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream');
+    images[key] = { num: num, name: 'Im' + num, w: w, h: h };
+    return images[key];
+  }
+  function drawImage(ops, img, x, y, w, h, mode) {
+    var s, dx, dy, dw, dh;
+    if (mode === 'cover') {
+      s = Math.max(w / img.w, h / img.h);
+      dw = img.w * s; dh = img.h * s;
+      dx = x + (w - dw) / 2; dy = y + (h - dh) / 2;
+    } else {
+      s = Math.min(w / img.w, h / img.h);
+      dw = img.w * s; dh = img.h * s;
+      dx = x + (w - dw) / 2; dy = y + (h - dh) / 2;
+    }
+    ops.push('q ' + f(x) + ' ' + f(y) + ' ' + f(w) + ' ' + f(h) + ' re W n');
+    ops.push('q ' + f(dw) + ' 0 0 ' + f(dh) + ' ' + f(dx) + ' ' + f(dy) + ' cm /' + img.name + ' Do Q');
+    ops.push('Q');
+  }
+
+  var pages = [];
+  for (var p = 0; p < cards.length; p += PER_PAGE) pages.push(cards.slice(p, p + PER_PAGE));
+  if (!pages.length) pages.push([]);
+
+  var pageObjNums = [];
+  var pagesObjNum = null;
+
+  pages.forEach(function (group) {
+    var ops = [];
+    group.forEach(function (c, i) {
+      var row = Math.floor(i / PER_ROW), col = i % PER_ROW;
+      var x = MARGIN + col * (BW + GAPX);
+      var y = PH - MARGIN - (row + 1) * BH - row * GAPY;
+      drawCard(c, x, y, ops);
+    });
+    var stream = ops.join('\n');
+    var contentNum = addObj('<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream');
+    pageObjNums.push({ content: contentNum });
+  });
+
+  function drawCard(c, x, y, ops) {
+    var bandTop = y + BH, bandBottom = bandTop - BAND_H;
+    var mediaBottom = bandBottom - MEDIA_H;
+
+    rect(ops, x, y, BW, BH, [1, 1, 1]);
+    ops.push(rgb(ACCENT) + ' rg ' + roundPath(x, bandBottom, BW, BAND_H, 9.92, 9.92, 0, 0) + ' f');
+    ops.push(rgb(ACCENT) + ' rg ' + roundPath(x, y, BW, FOOT_H, 0, 0, 9.92, 9.92) + ' f');
+    ops.push(rgb(ACCENT) + ' rg ' + f(x) + ' ' + f(mediaBottom) + ' ' + f(BW) + ' ' + f(0.99) + ' re f');
+
+    rect(ops, x + BW / 2 - 12.75, bandTop - 5.1 - 5.67, 25.5, 5.67, [1, 1, 1]);
+
+    var logoX = x + 8.5, logoW = 39.7, logoH = 39.7;
+    var contentTop = bandTop - 14.2, contentBottom = bandBottom + 7.1;
+    var cy = (contentTop + contentBottom) / 2;
+    var logoImg = c.logo ? addImage('logo', c.logo.b64, c.logo.w, c.logo.h) : null;
+    if (logoImg) {
+      drawImage(ops, logoImg, logoX, cy - 15.6, 31.2, 31.2, 'contain');
+    } else {
+      ops.push(rgb(LOGO_BG) + ' rg ' + circlePath(logoX + logoW / 2, cy, logoW / 2) + ' f');
+      text(ops, 'F1', 6.8, [1, 1, 1], 'NIMBA', logoX + logoW / 2, cy + 2.2, true);
+      text(ops, 'F1', 6.8, [1, 1, 1], 'PASS', logoX + logoW / 2, cy - 8.2, true);
+    }
+
+    var orgX = logoX + logoW + 7.1;
+    var orgW = x + BW - 8.5 - orgX;
+    var lines = (cfg.lines || []).slice(0, 3);
+    var lh = 8.2;
+    var startY = cy + ((lines.length - 1) * lh) / 2 - 2.4;
+    lines.forEach(function (l, idx) {
+      text(ops, 'F1', 6.8, [1, 1, 1], trunc(String(l).toUpperCase(), orgW, 6.8, 0.58), orgX, startY - idx * lh, false);
+    });
+
+    var mediaTop = bandBottom, mediaH = MEDIA_H;
+    var qrBox = 25 * MM;
+    if (cfg.photo && c.photo) {
+      var pw = (cfg.qr && c.qr) ? BW - qrBox : BW;
+      var pimg = addImage('ph' + c.id, c.photo.b64, c.photo.w, c.photo.h);
+      drawImage(ops, pimg, x, mediaBottom, pw, mediaH, 'cover');
+    } else if (cfg.photo) {
+      var pw2 = (cfg.qr && c.qr) ? BW - qrBox : BW;
+      text(ops, 'F1', 25, [0.47, 0.77, 0.74], initials(c.name), x + pw2 / 2, mediaBottom + mediaH / 2 - 9, true);
+    }
+    if (cfg.photo && c.photo && cfg.qr && c.qr) ops.push(rgb(ACCENT) + ' rg ' + f(x + BW - qrBox) + ' ' + f(mediaBottom) + ' ' + f(0.99) + ' ' + f(mediaH) + ' re f');
+    if (cfg.qr && c.qr) {
+      var qimg = addImage('qr' + c.id, c.qr.b64, c.qr.w, c.qr.h);
+      var qs = 21 * MM;
+      var qx = x + BW - qrBox + (qrBox - qs) / 2;
+      drawImage(ops, qimg, qx, mediaBottom + (mediaH - qs) / 2, qs, qs, 'contain');
+    }
+
+    var nameSize = 14.74;
+    var nameBase = mediaBottom - 17.5;
+    text(ops, 'F3', nameSize, NAME_RGB, trunc(c.name || '', BW - 11.3, nameSize, 0.5), x + BW / 2, nameBase, true);
+
+    var metaSize = 7.09;
+    var metaTop = nameBase - 13;
+    var metaBot = y + FOOT_H + 10;
+    var firstBase = (metaTop + metaBot) / 2 + 12.5;
+    var meta = [c.role, c.dept, c.matricule || (c.exp ? (cfg.validLabel || 'Valide jusqu\'au') + ' ' + c.exp : '')];
+    meta.forEach(function (m, idx) {
+      var by = firstBase - idx * 12.5;
+      if (!m) return;
+      text(ops, 'F4', metaSize, META_RGB, trunc(m, BW - 22.7, metaSize, 0.5), x + BW / 2, by, true);
+      ops.push(rgb(SEP_RGB) + ' rg ' + f(x + 11.3) + ' ' + f(by - 5.5) + ' ' + f(BW - 22.7) + ' 0.57 re f');
+    });
+
+    var foot = String(cfg.foot || c.role || (cfg.accessLabel || "BADGE D'ACCES")).toUpperCase();
+    text(ops, 'F1', 11.62, [1, 1, 1], trunc(foot, BW - 8.5, 11.62, 0.56), x + BW / 2, y + FOOT_H / 2 - 4, true);
+  }
+
+  function initials(name) {
+    return String(name || '?').split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase();
+  }
+  function circlePath(cx, cy, r) {
+    var k = 0.5523 * r;
+    return f(cx + r) + ' ' + f(cy) + ' m ' +
+      f(cx + r) + ' ' + f(cy + k) + ' ' + f(cx + k) + ' ' + f(cy + r) + ' ' + f(cx) + ' ' + f(cy + r) + ' c ' +
+      f(cx - k) + ' ' + f(cy + r) + ' ' + f(cx - r) + ' ' + f(cy + k) + ' ' + f(cx - r) + ' ' + f(cy) + ' c ' +
+      f(cx - r) + ' ' + f(cy - k) + ' ' + f(cx - k) + ' ' + f(cy - r) + ' ' + f(cx) + ' ' + f(cy - r) + ' c ' +
+      f(cx + k) + ' ' + f(cy - r) + ' ' + f(cx + r) + ' ' + f(cy - k) + ' ' + f(cx + r) + ' ' + f(cy) + ' c h';
+  }
+
+  var F1 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  var F2 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  var F3 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>');
+  var F4 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>');
+
+  var xobjDict = Object.keys(images).map(function (k) { return '/' + images[k].name + ' ' + images[k].num + ' 0 R'; }).join(' ');
+
+  var pagesNum = objects.length + pageObjNums.length + 1;
+  var pageNums = [];
+  pageObjNums.forEach(function (pg) {
+    var num = addObj('<< /Type /Page /Parent ' + pagesNum + ' 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Contents ' + pg.content +
+      ' 0 R /Resources << /Font << /F1 ' + F1 + ' 0 R /F2 ' + F2 + ' 0 R /F3 ' + F3 + ' 0 R /F4 ' + F4 + ' 0 R >>' +
+      (xobjDict ? ' /XObject << ' + xobjDict + ' >>' : '') + ' >> >>');
+    pageNums.push(num);
+  });
+  var pagesObj = addObj('<< /Type /Pages /Count ' + pageNums.length + ' /Kids [' + pageNums.map(function (n) { return n + ' 0 R'; }).join(' ') + '] >>');
+  var catalogNum = addObj('<< /Type /Catalog /Pages ' + pagesObj + ' 0 R >>');
+
+  var out = '%PDF-1.4\n';
+  var offsets = [];
+  for (var i = 0; i < objects.length; i++) {
+    offsets.push(out.length);
+    out += (i + 1) + ' 0 obj\n' + objects[i] + '\nendobj\n';
+  }
+  var xrefPos = out.length;
+  out += 'xref\n0 ' + (objects.length + 1) + '\n0000000000 65535 f \n';
+  for (var j = 0; j < offsets.length; j++) {
+    out += ('0000000000' + offsets[j]).slice(-10) + ' 00000 n \n';
+  }
+  out += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root ' + catalogNum + ' 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n';
+  return out;
+}
+
+function jpegFromDataUrl(url, max){
+  return new Promise(function(resolve){
+    if (!url) return resolve(null);
+    const img = new Image();
+    img.onload = function(){
+      try {
+        const sc = Math.min(1, (max || 700) / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(img.width * sc));
+        cv.height = Math.max(1, Math.round(img.height * sc));
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        const d = cv.toDataURL('image/jpeg', 0.92);
+        resolve({ b64: d.split(',')[1], w: cv.width, h: cv.height });
+      } catch (e) { resolve(null); }
+    };
+    img.onerror = function(){ resolve(null); };
+    img.src = url;
+  });
+}
+function isEmbeddedView(){
+  return /(; wv\)|Version\/4\.0.*Mobile Safari|AppInventor)/i.test(navigator.userAgent || '');
+}
+async function exportBadgesPdf(){
+  const ids = selectedBadgeIds();
+  if (!ids.length) { toast(t('selectOne')); return; }
+  const cfg = badgeCfg();
+  const logo = cfg.logo ? await jpegFromDataUrl(cfg.logo, 320) : null;
+  const cards = [];
+  for (let k = 0; k < ids.length; k++) {
+    const s = state.staff.find(function(x){ return x.id === ids[k]; });
+    if (!s) continue;
+    let qr = null;
+    if (cfg.qr) {
+      try {
+        const cv = qrCanvas(payload(s.token), 720);
+        qr = { b64: cv.toDataURL('image/jpeg', 0.95).split(',')[1], w: cv.width, h: cv.height };
+      } catch (e) { qr = null; }
+    }
+    const photo = (cfg.photo && s.photo) ? await jpegFromDataUrl(s.photo, 720) : null;
+    cards.push({ id: s.id, name: s.name || '', role: s.role || '', dept: s.dept || '',
+      matricule: s.matricule || '', exp: s.exp || '', qr: qr, photo: photo, logo: logo });
+  }
+  const pdf = buildBadgesPdf({ cards: cards, cfg: {
+    accent: cfg.accent, lines: cfg.lines, photo: cfg.photo, qr: cfg.qr, foot: cfg.foot,
+    accessLabel: t('badgeAccess'), validLabel: t('validUntil') } });
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 255;
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'badges-nimba-pass.pdf'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+  const fb = $('#pdfFallback');
+  if (fb && isEmbeddedView()) fb.classList.remove('hidden');
+}
+
 function printBadges(){
   const ids = selectedBadgeIds();
   if (!ids.length) { toast(t('selectOne')); return; }
@@ -13857,6 +14144,7 @@ function bind(){
   $('#btnSelectAll').addEventListener('click', () => { const cks = $$('#badgePicker .ck'); const allOn = cks.every(c => c.checked); cks.forEach(c => c.checked = !allOn); });
   $('#btnPrint').addEventListener('click', printBadges);
   $('#btnDoPrint').addEventListener('click', doPrint);
+  $('#btnSavePdf').addEventListener('click', exportBadgesPdf);
   $('#btnClosePrint').addEventListener('click', closePrint);
   $('#printModal').addEventListener('click', function(e){ if (e.target.id === 'printModal') closePrint(); });
   $('#badgePicker').addEventListener('change', renderBadgePreviewList);
