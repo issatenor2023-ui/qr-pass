@@ -95,7 +95,7 @@ footer{text-align:center;font-size:11px;color:#5f6f88;padding:6px 0 18px}
   header.top,nav.tabs,main,footer,.toast,.modal{display:none!important}
   .print-only{display:block!important}
   .badge-grid{grid-template-columns:1fr 1fr}
-  @page{size:A4;margin:10mm}
+  @page{size:A4 portrait;margin:0}
 }
 @media(min-width:700px){.cam-wrap{aspect-ratio:4/3;max-height:62vh}}
 
@@ -160,13 +160,18 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .np-foot{background:#79c4bd;color:#fff;font-family:Arial,sans-serif;font-weight:800;font-size:4.1mm;letter-spacing:.1mm;text-align:center;padding:2.6mm 1.5mm;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .badge-grid{display:grid;grid-template-columns:repeat(3,54mm);gap:5mm 6mm;justify-content:center;padding:6mm}
 
+.sheet-page{width:210mm;height:296mm;box-sizing:border-box;padding:10mm;background:#fff;display:flex;justify-content:center;align-items:flex-start;margin:0 auto}
+.sheet-page .badge-grid{display:grid;grid-template-columns:repeat(3,54mm);gap:5mm 6mm;justify-content:center;padding:0}
 @media print{
-  @page{size:A4;margin:10mm}
+  @page{size:A4 portrait;margin:0}
   html,body{background:#fff!important;padding:0!important;margin:0!important;max-width:none!important}
   body>*{display:none!important}
   #printArea{display:block!important}
-  #printArea .badge-grid{display:grid!important;grid-template-columns:repeat(3,54mm)!important;gap:5mm 6mm!important;padding:0!important}
+  #printArea .sheet-page{page-break-after:always;break-after:page}
+  #printArea .sheet-page:last-child{page-break-after:auto;break-after:auto}
+  #printArea .badge-grid{padding:0!important}
   .npass{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  html,body,#printArea,.npass,.npass *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 
 /* ===== Finition visuelle ===== */
@@ -207,7 +212,9 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
 .np-mini{position:relative;overflow:hidden;flex:0 0 auto;border-radius:4px}
 .np-mini .npass{box-shadow:none}
 .modal .box.print-box{max-width:560px}
-.print-sheet{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:#0b1418;border:1px solid #244546;border-radius:14px;padding:10px;max-height:52vh;overflow:auto}
+.print-sheet{display:flex;flex-direction:column;align-items:center;gap:12px;background:#0b1418;border:1px solid #244546;border-radius:14px;padding:10px;max-height:52vh;overflow:auto}
+.print-sheet .sheet-page{zoom:.38;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.print-note{color:var(--muted);font-size:11px;line-height:1.45;margin:8px 0 0}
 .boot-error{margin:10px;padding:12px 14px;border-radius:14px;border:1px solid #7f1d1d;background:#2a0f12;color:#fecaca;font-size:13px;line-height:1.45}
 .boot-error button{margin-top:10px}
 @media print{.print-sheet{display:none!important}}
@@ -434,7 +441,7 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
   <button data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button>
 </nav>
 
-<footer>Edit by Idrissdev@2027 · v2.5 · 10/12/2026</footer>
+<footer>Edit by Idrissdev@2027 · v2.6 · 10/12/2026</footer>
 
 <div id="qrModal" class="modal hidden">
   <div class="box">
@@ -497,6 +504,7 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
     <h2 data-i18n="printPreviewTitle">Aperçu de l'impression</h2>
     <p id="printCount" style="color:var(--muted);font-size:12px;margin:0 0 10px"></p>
     <div id="printSheet" class="print-sheet"></div>
+    <p class="print-note" data-i18n="printSheetNote">Feuille A4, badges de 54 × 86 mm, trois par rangée. Pour que le papier soit identique au PDF, choisissez le format A4 et une échelle de 100 %.</p>
     <div class="row" style="margin-top:14px">
       <button id="btnDoPrint" class="primary" data-i18n="printNow">Imprimer</button>
       <button id="btnClosePrint" class="ghost" data-i18n="close">Fermer</button>
@@ -13526,11 +13534,11 @@ function updateKpis(){
 
 /* ---------- Textes du badge imprimé ---------- */
 Object.assign(I18N.fr, {badgeDesign:'Badge imprimé', companyName:'Nom de la société', logoCompany:'Logo de la société', chooseLogo:'Choisir…', removeLogo:'Retirer', logoHint:'PNG ou JPG. Un logo sur fond transparent rend mieux.',
-  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu', printModel:'Modèle :', editModel:'Modifier', previewEmpty:'Sélectionnez un badge pour voir l\'aperçu.', printPreviewTitle:'Aperçu de l\'impression', printNow:'Imprimer', close:'Fermer', sheetCount:'badge(s) sélectionné(s)', printBlocked:'Impression indisponible sur ce navigateur.', bootErrorTitle:'L\'application n\'a pas pu démarrer.', reload:'Recharger'});
+  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu', printModel:'Modèle :', editModel:'Modifier', previewEmpty:'Sélectionnez un badge pour voir l\'aperçu.', printPreviewTitle:'Aperçu de l\'impression', printNow:'Imprimer', close:'Fermer', sheetCount:'badge(s) sélectionné(s)', printBlocked:'Impression indisponible sur ce navigateur.', bootErrorTitle:'L\'application n\'a pas pu démarrer.', reload:'Recharger', printSheetNote:'Feuille A4, badges de 54 × 86 mm, trois par rangée. Pour que le papier soit identique au PDF, choisissez le format A4 et une échelle de 100 %.'});
 Object.assign(I18N.en, {badgeDesign:'Printed badge', companyName:'Company name', logoCompany:'Company logo', chooseLogo:'Choose…', removeLogo:'Remove', logoHint:'PNG or JPG. A transparent background looks best.',
-  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview', printModel:'Model:', editModel:'Edit', previewEmpty:'Select a badge to see the preview.', printPreviewTitle:'Print preview', printNow:'Print', close:'Close', sheetCount:'badge(s) selected', printBlocked:'Printing is not available in this browser.', bootErrorTitle:'The app could not start.', reload:'Reload'});
+  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview', printModel:'Model:', editModel:'Edit', previewEmpty:'Select a badge to see the preview.', printPreviewTitle:'Print preview', printNow:'Print', close:'Close', sheetCount:'badge(s) selected', printBlocked:'Printing is not available in this browser.', bootErrorTitle:'The app could not start.', reload:'Reload', printSheetNote:'A4 sheet, 54 × 86 mm badges, three per row. To make the paper identical to the PDF, choose A4 and 100% scale.'});
 Object.assign(I18N.ru, {badgeDesign:'Печатный бейдж', companyName:'Название компании', logoCompany:'Логотип компании', chooseLogo:'Выбрать…', removeLogo:'Удалить', logoHint:'PNG или JPG. Лучше на прозрачном фоне.',
-  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр', printModel:'Шаблон:', editModel:'Изменить', previewEmpty:'Выберите пропуск для просмотра.', printPreviewTitle:'Предпросмотр печати', printNow:'Печать', close:'Закрыть', sheetCount:'выбрано', printBlocked:'Печать недоступна в этом браузере.', bootErrorTitle:'Приложение не запустилось.', reload:'Перезагрузить'});
+  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр', printModel:'Шаблон:', editModel:'Изменить', previewEmpty:'Выберите пропуск для просмотра.', printPreviewTitle:'Предпросмотр печати', printNow:'Печать', close:'Закрыть', sheetCount:'выбрано', printBlocked:'Печать недоступна в этом браузере.', bootErrorTitle:'Приложение не запустилось.', reload:'Перезагрузить', printSheetNote:'Лист A4, пропуска 54 × 86 мм, по три в ряд. Чтобы бумага совпадала с PDF, выберите A4 и масштаб 100 %.'});
 
 /* ---------- Badges ---------- */
 function renderBadges(){
@@ -13594,19 +13602,28 @@ function printBadges(){
   const ids = selectedBadgeIds();
   if (!ids.length) { toast(t('selectOne')); return; }
   const cfg = badgeCfg();
-  let sheet = '';
+  const cards = [];
   ids.forEach(function(id){
     const s = state.staff.find(function(x){ return x.id === id; }); if (!s) return;
     let qr = '';
     if (cfg.qr) { try { qr = qrCanvas(payload(s.token), 520).toDataURL('image/png'); } catch (e) { qr = ''; } }
-    sheet += badgeMarkup(s, cfg, qr);
+    cards.push(badgeMarkup(s, cfg, qr));
   });
+  const pages = buildSheetPages(cards);
   const area = $('#printArea');
-  if (area) area.innerHTML = '<div class="badge-grid">' + sheet + '</div>';
+  if (area) area.innerHTML = pages;
   const box = $('#printSheet');
-  if (box) box.innerHTML = ids.map(function(id){ const h = badgeHtml(id, 300); return h ? miniBadge(h, 0.5) : ''; }).join('');
+  if (box) box.innerHTML = pages;
   const cnt = $('#printCount'); if (cnt) cnt.textContent = ids.length + ' ' + t('sheetCount');
   const m = $('#printModal'); if (m) m.classList.remove('hidden');
+}
+const BADGES_PER_PAGE = 9;
+function buildSheetPages(cards){
+  let out = '';
+  for (let i = 0; i < cards.length; i += BADGES_PER_PAGE) {
+    out += '<div class="sheet-page"><div class="badge-grid">' + cards.slice(i, i + BADGES_PER_PAGE).join('') + '</div></div>';
+  }
+  return out;
 }
 function doPrint(){
   try { window.print(); } catch (e) { toast(t('printBlocked')); }
