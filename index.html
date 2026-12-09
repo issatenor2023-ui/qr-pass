@@ -198,6 +198,19 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
 .toast{border-radius:14px}
 /* ===== Badge personnalisable ===== */
 .bprev{display:flex;justify-content:center;padding:10px 0}
+/* ===== Modèle du badge dans l'onglet Badges ===== */
+.model-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.model-chip{font-size:11px;color:#9fded8;border:1px solid #2f5c5e;background:rgba(121,196,189,.10);padding:5px 10px;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.model-chip b{font-weight:700}
+.badge-prev-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px dashed #2a4b4d}
+.badge-prev-grid:empty{display:none}
+.np-mini{position:relative;overflow:hidden;flex:0 0 auto;border-radius:4px}
+.np-mini .npass{box-shadow:none}
+.modal .box.print-box{max-width:560px}
+.print-sheet{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:#0b1418;border:1px solid #244546;border-radius:14px;padding:10px;max-height:52vh;overflow:auto}
+.boot-error{margin:10px;padding:12px 14px;border-radius:14px;border:1px solid #7f1d1d;background:#2a0f12;color:#fecaca;font-size:13px;line-height:1.45}
+.boot-error button{margin-top:10px}
+@media print{.print-sheet{display:none!important}}
 .npass{--np-accent:#79c4bd}
 .np-top{background:var(--np-accent)!important}
 .np-foot{background:var(--np-accent)!important}
@@ -325,8 +338,14 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
   <section id="view-badge" class="view">
     <div class="card">
       <h2 data-i18n="printBadges">Imprimer les badges</h2>
-      <p style="color:var(--muted);font-size:12px;margin:0 0 10px" data-i18n="printHint">Choisissez les badges, puis imprimez : deux badges par ligne, format carte.</p>
+      <p style="color:var(--muted);font-size:12px;margin:0 0 10px" data-i18n="printHint">Choisissez les badges : ils s'impriment avec le modèle défini dans Réglages, trois par rangée sur A4.</p>
+      <div class="model-line">
+        <span class="model-chip"><span data-i18n="printModel">Modèle :</span> <b data-i18n="badgeDesign">Badge imprimé</b></span>
+        <button id="btnModelEdit" type="button" class="ghost" data-i18n="editModel">Modifier</button>
+      </div>
       <div id="badgePicker" class="list"></div>
+      <p id="badgePreviewEmpty" style="color:var(--muted);font-size:12px;margin:10px 0 0" data-i18n="previewEmpty">Sélectionnez un badge pour voir l'aperçu.</p>
+      <div id="badgePreviewList" class="badge-prev-grid"></div>
       <div class="row" style="margin-top:10px">
         <button id="btnSelectAll" class="ghost" data-i18n="selectAll">Tout sélectionner</button>
         <button id="btnPrint" class="primary" data-i18n="print">Imprimer</button>
@@ -415,7 +434,7 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
   <button data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button>
 </nav>
 
-<footer>Edit by Idrissdev@2027</footer>
+<footer>Edit by Idrissdev@2027 · v2.5 · 10/12/2026</footer>
 
 <div id="qrModal" class="modal hidden">
   <div class="box">
@@ -469,6 +488,18 @@ nav.tabs button.active{color:#9fded8;background:linear-gradient(180deg,rgba(121,
     <div class="row" style="margin-top:16px">
       <button id="btnDelConfirm" class="danger" data-i18n="delete">Supprimer</button>
       <button id="btnDelCancel" class="ghost" data-i18n="cancel">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<div id="printModal" class="modal hidden">
+  <div class="box print-box">
+    <h2 data-i18n="printPreviewTitle">Aperçu de l'impression</h2>
+    <p id="printCount" style="color:var(--muted);font-size:12px;margin:0 0 10px"></p>
+    <div id="printSheet" class="print-sheet"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="btnDoPrint" class="primary" data-i18n="printNow">Imprimer</button>
+      <button id="btnClosePrint" class="ghost" data-i18n="close">Fermer</button>
     </div>
   </div>
 </div>
@@ -12956,7 +12987,7 @@ const I18N = {
     addStaff:"Nouveau badge", name:"Nom complet", role:"Fonction", dept:"Service", matricule:"Matricule", validity:"Valide jusqu'au",
     photo:"Photo (facultatif)", save:"Enregistrer", cancel:"Annuler", export:"Exporter CSV", dateFrom:"Du", dateTo:"Au",
     time:"Heure", staffName:"Personne", action:"Sens", badge:"Badge", noData:"Aucun passage enregistré.", clearLog:"Effacer le journal",
-    printBadges:"Imprimer les badges", printHint:"Choisissez les badges, puis imprimez : deux badges par ligne, format carte.",
+    printBadges:"Imprimer les badges", printHint:"Choisissez les badges : ils s'impriment avec le modèle défini dans Réglages, trois par rangée sur A4.",
     selectAll:"Tout sélectionner", print:"Imprimer", siteName:"Nom du site", passback:"Délai anti-doublon (secondes)", passbackHint:"Après une entrée, le scan suivant enregistre une sortie : jamais deux entrées de suite.", audit:"Journal d'administration", auditEmpty:"Aucune action enregistrée.", locked:"Trop de tentatives, réessayez dans", locked60:"Trop de tentatives : accès bloqué 60 secondes.",
     changePass:"Mot de passe administrateur", newPass:"Nouveau mot de passe", confirmPass:"Confirmer", backup:"Sauvegarde",
     backupJson:"Sauvegarde JSON", restoreJson:"Restaurer", localNote:"Les données restent sur cet appareil. La sauvegarde JSON permet de les transférer sur un autre téléphone.",
@@ -12983,7 +13014,7 @@ const I18N = {
     addStaff:"New badge", name:"Full name", role:"Position", dept:"Department", matricule:"Staff ID", validity:"Valid until",
     photo:"Photo (optional)", save:"Save", cancel:"Cancel", export:"Export CSV", dateFrom:"From", dateTo:"To",
     time:"Time", staffName:"Person", action:"Direction", badge:"Badge", noData:"No check-in recorded.", clearLog:"Clear the log",
-    printBadges:"Print badges", printHint:"Select badges, then print: two badges per row, card size.",
+    printBadges:"Print badges", printHint:"Select badges: they print with the model set in Settings, three per row on A4.",
     selectAll:"Select all", print:"Print", siteName:"Site name", passback:"Duplicate delay (seconds)", passbackHint:"After an entry, the next scan records an exit: never two entries in a row.", audit:"Administration log", auditEmpty:"No action recorded.", locked:"Too many attempts, retry in", locked60:"Too many attempts: locked for 60 seconds.",
     changePass:"Administrator password", newPass:"New password", confirmPass:"Confirm", backup:"Backup",
     backupJson:"JSON backup", restoreJson:"Restore", localNote:"Data stays on this device. The JSON backup moves it to another phone.",
@@ -13010,7 +13041,7 @@ const I18N = {
     addStaff:"Новый пропуск", name:"ФИО", role:"Должность", dept:"Подразделение", matricule:"Табельный номер", validity:"Действует до",
     photo:"Фото (необязательно)", save:"Сохранить", cancel:"Отмена", export:"Экспорт CSV", dateFrom:"С", dateTo:"По",
     time:"Время", staffName:"Сотрудник", action:"Направление", badge:"Пропуск", noData:"Проходов пока нет.", clearLog:"Очистить журнал",
-    printBadges:"Печать пропусков", printHint:"Выберите пропуска и распечатайте: два пропуска в строке.",
+    printBadges:"Печать пропусков", printHint:"Выберите пропуска: они печатаются по шаблону из настроек, по три в ряд на A4.",
     selectAll:"Выбрать все", print:"Печать", siteName:"Название объекта", passback:"Задержка от повтора (секунды)", passbackHint:"После входа следующий скан записывает выход: два входа подряд невозможны.", audit:"Журнал администратора", auditEmpty:"Действий пока нет.", locked:"Слишком много попыток, повторите через", locked60:"Слишком много попыток: блокировка на 60 секунд.",
     changePass:"Пароль администратора", newPass:"Новый пароль", confirmPass:"Подтвердить", backup:"Резервная копия",
     backupJson:"Копия JSON", restoreJson:"Восстановить", localNote:"Данные хранятся на этом устройстве. Копия JSON переносит их на другой телефон.",
@@ -13111,7 +13142,7 @@ function showTab(name){
   $$('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   if (name === 'staff') { renderStaff(); updateKpis(); }
   if (name === 'log') renderLogs();
-  if (name === 'badge') renderBadges();
+  if (name === 'badge') { renderBadges(); renderBadgePreviewList(); }
   if (name === 'set') fillSettings();
   if (name === 'scan') autoStartCam();
   else if (state.stream) stopCam();
@@ -13495,20 +13526,41 @@ function updateKpis(){
 
 /* ---------- Textes du badge imprimé ---------- */
 Object.assign(I18N.fr, {badgeDesign:'Badge imprimé', companyName:'Nom de la société', logoCompany:'Logo de la société', chooseLogo:'Choisir…', removeLogo:'Retirer', logoHint:'PNG ou JPG. Un logo sur fond transparent rend mieux.',
-  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu'});
+  line1:'Ligne 1 du bandeau', line2:'Ligne 2 du bandeau', line3:'Ligne 3 du bandeau', badgeColor:'Couleur du badge', withPhoto:'Photo', footText:'Texte du pied (vide = fonction)', preview:'Aperçu', printModel:'Modèle :', editModel:'Modifier', previewEmpty:'Sélectionnez un badge pour voir l\'aperçu.', printPreviewTitle:'Aperçu de l\'impression', printNow:'Imprimer', close:'Fermer', sheetCount:'badge(s) sélectionné(s)', printBlocked:'Impression indisponible sur ce navigateur.', bootErrorTitle:'L\'application n\'a pas pu démarrer.', reload:'Recharger'});
 Object.assign(I18N.en, {badgeDesign:'Printed badge', companyName:'Company name', logoCompany:'Company logo', chooseLogo:'Choose…', removeLogo:'Remove', logoHint:'PNG or JPG. A transparent background looks best.',
-  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview'});
+  line1:'Band line 1', line2:'Band line 2', line3:'Band line 3', badgeColor:'Badge colour', withPhoto:'Photo', footText:'Footer text (empty = role)', preview:'Preview', printModel:'Model:', editModel:'Edit', previewEmpty:'Select a badge to see the preview.', printPreviewTitle:'Print preview', printNow:'Print', close:'Close', sheetCount:'badge(s) selected', printBlocked:'Printing is not available in this browser.', bootErrorTitle:'The app could not start.', reload:'Reload'});
 Object.assign(I18N.ru, {badgeDesign:'Печатный бейдж', companyName:'Название компании', logoCompany:'Логотип компании', chooseLogo:'Выбрать…', removeLogo:'Удалить', logoHint:'PNG или JPG. Лучше на прозрачном фоне.',
-  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр'});
+  line1:'Строка 1', line2:'Строка 2', line3:'Строка 3', badgeColor:'Цвет бейджа', withPhoto:'Фото', footText:'Текст внизу (пусто = должность)', preview:'Предпросмотр', printModel:'Шаблон:', editModel:'Изменить', previewEmpty:'Выберите пропуск для просмотра.', printPreviewTitle:'Предпросмотр печати', printNow:'Печать', close:'Закрыть', sheetCount:'выбрано', printBlocked:'Печать недоступна в этом браузере.', bootErrorTitle:'Приложение не запустилось.', reload:'Перезагрузить'});
 
 /* ---------- Badges ---------- */
 function renderBadges(){
   const box = $('#badgePicker');
-  if (!state.staff.length) { box.innerHTML = '<p style="color:var(--muted);font-size:12px">' + esc(t('noStaff')) + '</p>'; return; }
+  if (!state.staff.length) { box.innerHTML = '<p style="color:var(--muted);font-size:12px">' + esc(t('noStaff')) + '</p>'; renderBadgePreviewList(); return; }
   box.innerHTML = state.staff.map(s =>
     '<label class="item" style="cursor:pointer"><input type="checkbox" class="ck" value="' + s.id + '" style="width:auto;flex:0 0 auto">' +
     '<div class="info"><div class="nm">' + esc(s.name) + '</div><div class="sub">' + esc([s.role, s.matricule].filter(Boolean).join(' · ')) + '</div></div></label>'
   ).join('');
+  renderBadgePreviewList();
+}
+function selectedBadgeIds(){ return $$('#badgePicker .ck:checked').map(function(c){ return c.value; }); }
+function miniBadge(html, scale){
+  const w = 204.1 * scale, h = 325.1 * scale;
+  return '<div class="np-mini" style="width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px">' +
+    '<div style="transform:scale(' + scale + ');transform-origin:top left">' + html + '</div></div>';
+}
+function badgeHtml(id, qrSize){
+  const s = state.staff.find(function(x){ return x.id === id; }); if (!s) return '';
+  const cfg = badgeCfg(); let qr = '';
+  if (cfg.qr) { try { qr = qrCanvas(payload(s.token), qrSize || 360).toDataURL('image/png'); } catch (e) { qr = ''; } }
+  return badgeMarkup(s, cfg, qr);
+}
+function renderBadgePreviewList(){
+  const box = $('#badgePreviewList'); if (!box) return;
+  const empty = $('#badgePreviewEmpty');
+  const ids = selectedBadgeIds().slice(0, 4);
+  if (!ids.length) { box.innerHTML = ''; if (empty) empty.classList.remove('hidden'); return; }
+  if (empty) empty.classList.add('hidden');
+  box.innerHTML = ids.map(function(id){ const h = badgeHtml(id, 260); return h ? miniBadge(h, 0.46) : ''; }).join('');
 }
 const B_SWATCH = ['#79c4bd', '#2f6fd0', '#2f8f5b', '#c8a24a', '#2b3440', '#b6483f'];
 function badgeCfg(){
@@ -13539,16 +13591,28 @@ function badgeMarkup(s, c, qrData){
     '<div class="np-foot">' + esc(foot) + '</div></div>';
 }
 function printBadges(){
-  const ids = $$('#badgePicker .ck:checked').map(function(c){ return c.value; });
+  const ids = selectedBadgeIds();
   if (!ids.length) { toast(t('selectOne')); return; }
   const cfg = badgeCfg();
+  let sheet = '';
+  ids.forEach(function(id){
+    const s = state.staff.find(function(x){ return x.id === id; }); if (!s) return;
+    let qr = '';
+    if (cfg.qr) { try { qr = qrCanvas(payload(s.token), 520).toDataURL('image/png'); } catch (e) { qr = ''; } }
+    sheet += badgeMarkup(s, cfg, qr);
+  });
   const area = $('#printArea');
-  area.innerHTML = '<div class="badge-grid">' + ids.map(function(id){
-    const s = state.staff.find(function(x){ return x.id === id; }); if (!s) return '';
-    const qr = cfg.qr ? qrCanvas(payload(s.token), 520).toDataURL('image/png') : '';
-    return badgeMarkup(s, cfg, qr);
-  }).join('') + '</div>';
-  setTimeout(function(){ window.print(); }, 150);
+  if (area) area.innerHTML = '<div class="badge-grid">' + sheet + '</div>';
+  const box = $('#printSheet');
+  if (box) box.innerHTML = ids.map(function(id){ const h = badgeHtml(id, 300); return h ? miniBadge(h, 0.5) : ''; }).join('');
+  const cnt = $('#printCount'); if (cnt) cnt.textContent = ids.length + ' ' + t('sheetCount');
+  const m = $('#printModal'); if (m) m.classList.remove('hidden');
+}
+function doPrint(){
+  try { window.print(); } catch (e) { toast(t('printBlocked')); }
+}
+function closePrint(){
+  const m = $('#printModal'); if (m) m.classList.add('hidden');
 }
 function renderBadgePreview(){
   const box = $('#bPrev'); if (!box) return;
@@ -13585,7 +13649,7 @@ async function saveBadge(){
   await metaSet('bQr', $('#bQr').checked ? '1' : '0');
   await metaSet('bFoot', $('#bFoot').value.trim());
   await audit('badge_style', comp);
-  fillSettings(); renderBadges(); renderBadgePreview();
+  fillSettings(); renderBadges(); renderBadgePreview(); renderBadgePreviewList();
   toast(t('saved'));
 }
 function pickLogo(){
@@ -13748,6 +13812,14 @@ function bind(){
 
   $('#btnSelectAll').addEventListener('click', () => { const cks = $$('#badgePicker .ck'); const allOn = cks.every(c => c.checked); cks.forEach(c => c.checked = !allOn); });
   $('#btnPrint').addEventListener('click', printBadges);
+  $('#btnDoPrint').addEventListener('click', doPrint);
+  $('#btnClosePrint').addEventListener('click', closePrint);
+  $('#printModal').addEventListener('click', function(e){ if (e.target.id === 'printModal') closePrint(); });
+  $('#badgePicker').addEventListener('change', renderBadgePreviewList);
+  $('#btnModelEdit').addEventListener('click', function(){
+    showTab('set');
+    setTimeout(function(){ const el = $('#bCompany'); if (el) el.scrollIntoView({ block: 'center' }); }, 120);
+  });
 
   $('#btnSaveSet').addEventListener('click', saveSettings);
   $('#btnSaveBadge').addEventListener('click', saveBadge);
@@ -13789,6 +13861,19 @@ function bind(){
   ['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, () => { if (state.admin) state.lastAct = Date.now(); }, { passive: true }));
 }
 
+function showBootError(e){
+  if (document.getElementById('bootError')) return;
+  const box = document.createElement('div');
+  box.id = 'bootError'; box.className = 'boot-error';
+  const msg = (e && e.message) ? e.message : String(e || '');
+  box.innerHTML = '<b>' + esc(t('bootErrorTitle')) + '</b>' +
+    '<div style="margin-top:4px;opacity:.85">' + esc(msg) + '</div>' +
+    '<button type="button" class="ghost" id="btnBootReload">' + esc(t('reload')) + '</button>';
+  document.body.insertBefore(box, document.body.firstChild);
+  const b = document.getElementById('btnBootReload');
+  if (b) b.addEventListener('click', function(){ location.reload(); });
+}
+
 /* ---------- Démarrage ---------- */
 (async function init(){
   try {
@@ -13814,7 +13899,7 @@ function bind(){
     });
   } catch (e) {
     console.error(e);
-    document.body.insertAdjacentHTML('afterbegin', '<div style="padding:14px;color:#fca5a5">Erreur d\'initialisation : ' + esc(e.message) + '</div>');
+    showBootError(e);
   }
 })();
 
